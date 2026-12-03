@@ -1,4 +1,4 @@
-name: devp2p (discv4,discv5,eth,snap,snap2)
+name: devp2p (discv4,discv5,eth,snap)
 on:
   workflow_dispatch:
   schedule:
@@ -33,24 +33,9 @@ jobs:
               ref: 'master',
               inputs: {
                 simulator: '["devp2p"]',
-                client: '["besu", "ethrex", "go-ethereum", "nethermind"]',
+                client: '["besu", "ethrex", "go-ethereum", "nethermind", "reth"]',
                 extra_flags: '--sim.limit=snap/',
                 concurrency_group: 'devp2p-snap',
-                timeout_minutes: '60'
-              }
-            });
-            // Reth serves snap/2 when its startup script enables --snap.v2.
-            await github.rest.actions.createWorkflowDispatch({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              workflow_id: 'mainnet.yaml',
-              ref: 'master',
-              inputs: {
-                simulator: '["devp2p"]',
-                client: '["reth"]',
-                hive_version: 'Soubhik-10/hive@feat/reth-snap-v2',
-                extra_flags: '--sim.limit=^snap2$/',
-                concurrency_group: 'devp2p-snap2',
                 timeout_minutes: '60'
               }
             });
